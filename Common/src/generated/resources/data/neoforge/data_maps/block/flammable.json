@@ -1,0 +1,16 @@
+{
+  "values": {
+    "enderzoology:concussion_charge": {
+      "burn_odds": 100,
+      "ignite_odds": 15
+    },
+    "enderzoology:confusing_charge": {
+      "burn_odds": 100,
+      "ignite_odds": 15
+    },
+    "enderzoology:ender_charge": {
+      "burn_odds": 100,
+      "ignite_odds": 15
+    }
+  }
+}

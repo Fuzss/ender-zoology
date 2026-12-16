@@ -1,8 +1,9 @@
-// 26.3	2026-09-23T16:43:30.89057	Tags for minecraft:entity_type mod id vanilla
+// 26.4	2026-12-16T08:56:06.706595	enderzoology-global/Tags for minecraft:entity_type
 9afaea75aa1ba9d1eccfd5733d19e7b871b956f4 data/enderzoology/tags/entity_type/concussion_immune.json
 79df9bdfbf8bf9d6768e0b595f2b1d5202acbc7d data/enderzoology/tags/entity_type/fallen_mount_targets.json
 93263da8acb339525c33de32e7b86254edaa77c7 data/minecraft/tags/entity_type/burn_in_daylight.json
 1ed3d38bdead5ab52ac6bd0da0cdc79ed0079ea0 data/minecraft/tags/entity_type/fall_damage_immune.json
+c476f78dcfb2a0f13accf7c35f5be41cac65ca4f data/minecraft/tags/entity_type/immune_to_wither.json
 7e74c1c68af528c4ef36cb9dbe856d2ee523147e data/minecraft/tags/entity_type/impact_projectiles.json
 867ce0cc1bcc23b9850bae847c30a29103c911cc data/minecraft/tags/entity_type/skeletons.json
 1ebc06e1bd0b89f9789cd101790ea6df942c08d8 data/minecraft/tags/entity_type/undead.json
