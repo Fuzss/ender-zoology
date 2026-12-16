@@ -1,7 +1,7 @@
 package fuzs.enderzoology.common.client.model.geom;
 
 import fuzs.enderzoology.common.EnderZoology;
-import fuzs.puzzleslib.common.api.client.init.v1.ModelLayerFactory;
+import fuzs.puzzleslib.common.api.client.init.v2.model.ModelLayerFactory;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.ArmorModelSet;
 

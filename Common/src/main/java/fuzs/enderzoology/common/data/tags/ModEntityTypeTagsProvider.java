@@ -30,6 +30,8 @@ public class ModEntityTypeTagsProvider extends AbstractTagsProvider<EntityType<?
         this.tag(EntityTypeTags.SKELETONS).add(ModEntityTypes.FALLEN_KNIGHT_ENTITY_TYPE);
         this.tag(EntityTypeTags.ZOMBIES).add(ModEntityTypes.INFESTED_ZOMBIE_ENTITY_TYPE);
         this.tag(EntityTypeTags.UNDEAD).add(ModEntityTypes.FALLEN_MOUNT_ENTITY_TYPE);
+        this.tag(EntityTypeTags.IMMUNE_TO_WITHER)
+                .add(ModEntityTypes.WITHER_CAT_ENTITY_TYPE, ModEntityTypes.WITHER_WITCH_ENTITY_TYPE);
         this.tag(EntityTypeTags.FALL_DAMAGE_IMMUNE)
                 .add(ModEntityTypes.WITHER_CAT_ENTITY_TYPE, ModEntityTypes.OWL_ENTITY_TYPE);
         this.tag(EntityTypeTags.BURN_IN_DAYLIGHT)

@@ -3,7 +3,7 @@ package fuzs.enderzoology.fabric.init;
 import fuzs.enderzoology.common.EnderZoology;
 import fuzs.enderzoology.fabric.world.level.block.FabricChargeBlock;
 import fuzs.enderzoology.common.world.level.EnderExplosionType;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;

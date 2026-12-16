@@ -9,6 +9,7 @@ import fuzs.enderzoology.common.data.tags.ModBlockTagsProvider;
 import fuzs.enderzoology.common.data.tags.ModEnchantmentTagsProvider;
 import fuzs.enderzoology.common.data.tags.ModEntityTypeTagsProvider;
 import fuzs.enderzoology.common.data.tags.ModItemTagsProvider;
+import fuzs.enderzoology.common.init.ModDispenseBehaviors;
 import fuzs.enderzoology.common.init.ModEnchantments;
 import fuzs.enderzoology.neoforge.data.ModDataMapProvider;
 import fuzs.enderzoology.neoforge.init.NeoForgeModRegistry;
@@ -25,7 +26,8 @@ public class EnderZoologyNeoForge {
         NeoForgeModRegistry.bootstrap();
         ModConstructor.construct(EnderZoology.MOD_ID, EnderZoology::new);
         DataProviderBuilder.of(EnderZoology.MOD_ID)
-                .add(Registries.ENCHANTMENT, ModEnchantments::boostrap)
+                .addWorldBootstrap(Registries.ENCHANTMENT, ModEnchantments::boostrap)
+                .addWorldBootstrap(Registries.DISPENSE_BEHAVIOR, ModDispenseBehaviors::bootstrap)
                 .addLootProvider(ModBlockLootProvider::new, LootContextParamSets.BLOCK)
                 .addLootProvider(ModEntityLootProvider::new, LootContextParamSets.ENTITY)
                 .addProvider(ModBlockTagsProvider::new,

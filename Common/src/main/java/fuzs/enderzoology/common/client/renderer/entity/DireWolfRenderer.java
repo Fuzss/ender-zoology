@@ -1,11 +1,11 @@
 package fuzs.enderzoology.common.client.renderer.entity;
 
 import fuzs.enderzoology.common.EnderZoology;
+import fuzs.enderzoology.common.client.model.BabyModelTransform;
 import fuzs.enderzoology.common.client.model.geom.ModModelLayers;
 import fuzs.enderzoology.common.client.model.animal.wolf.DireWolfModel;
 import fuzs.enderzoology.common.client.renderer.entity.layers.DireWolfHeldItemLayer;
 import fuzs.enderzoology.common.client.renderer.entity.state.DireWolfRenderState;
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.geom.builders.MeshTransformer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.WolfRenderer;

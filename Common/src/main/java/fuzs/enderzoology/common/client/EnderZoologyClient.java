@@ -1,12 +1,13 @@
 package fuzs.enderzoology.common.client;
 
 import fuzs.enderzoology.common.client.handler.FovModifierHandler;
+import fuzs.enderzoology.common.client.model.BabyModelTransform;
 import fuzs.enderzoology.common.client.model.animal.owl.OwlModel;
 import fuzs.enderzoology.common.client.model.geom.ModModelLayers;
 import fuzs.enderzoology.common.client.renderer.entity.*;
 import fuzs.enderzoology.common.init.ModEntityTypes;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.EntityRenderersContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.EntitySpectatorShadersContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.LayerDefinitionsContext;
 import fuzs.puzzleslib.common.api.client.event.v1.entity.player.ComputeFovModifierCallback;
@@ -29,7 +30,16 @@ import net.minecraft.client.renderer.entity.TntMinecartRenderer;
 import net.minecraft.client.renderer.entity.TntRenderer;
 import net.minecraft.resources.Identifier;
 
+import java.util.Set;
+
 public class EnderZoologyClient implements ClientModConstructor {
+    private static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(true,
+            16.0F,
+            0.0F,
+            2.0F,
+            2.0F,
+            24.0F,
+            Set.of("head"));
 
     @Override
     public void onConstructMod() {
@@ -42,24 +52,24 @@ public class EnderZoologyClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterEntityRenderers(EntityRenderersContext context) {
-        context.registerEntityRenderer(ModEntityTypes.OWL_EGG_ENTITY_TYPE.value(), ThrownItemRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.PRIMED_CHARGE_ENTITY_TYPE.value(), TntRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.CONCUSSION_CREEPER_ENTITY_TYPE.value(),
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerEntityRenderer(ModEntityTypes.OWL_EGG_ENTITY_TYPE, ThrownItemRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.PRIMED_CHARGE_ENTITY_TYPE, TntRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.CONCUSSION_CREEPER_ENTITY_TYPE,
                 ConcussionCreeperRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.INFESTED_ZOMBIE_ENTITY_TYPE.value(), InfestedZombieRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.ENDERMINY_ENTITY_TYPE.value(), EnderminyRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.DIRE_WOLF_ENTITY_TYPE.value(), DireWolfRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.FALLEN_MOUNT_ENTITY_TYPE.value(), FallenMountRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.WITHER_CAT_ENTITY_TYPE.value(), WitherCatRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.WITHER_WITCH_ENTITY_TYPE.value(), WitherWitchRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.OWL_ENTITY_TYPE.value(), OwlRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.FALLEN_KNIGHT_ENTITY_TYPE.value(), FallenKnightRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.ENDER_CHARGE_MINECART_ENTITY_TYPE.value(),
+        context.registerEntityRenderer(ModEntityTypes.INFESTED_ZOMBIE_ENTITY_TYPE, InfestedZombieRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.ENDERMINY_ENTITY_TYPE, EnderminyRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.DIRE_WOLF_ENTITY_TYPE, DireWolfRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.FALLEN_MOUNT_ENTITY_TYPE, FallenMountRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.WITHER_CAT_ENTITY_TYPE, WitherCatRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.WITHER_WITCH_ENTITY_TYPE, WitherWitchRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.OWL_ENTITY_TYPE, OwlRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.FALLEN_KNIGHT_ENTITY_TYPE, FallenKnightRenderer::new);
+        context.registerEntityRenderer(ModEntityTypes.ENDER_CHARGE_MINECART_ENTITY_TYPE,
                 TntMinecartRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.CONFUSING_CHARGE_MINECART_ENTITY_TYPE.value(),
+        context.registerEntityRenderer(ModEntityTypes.CONFUSING_CHARGE_MINECART_ENTITY_TYPE,
                 TntMinecartRenderer::new);
-        context.registerEntityRenderer(ModEntityTypes.CONCUSSION_CHARGE_MINECART_ENTITY_TYPE.value(),
+        context.registerEntityRenderer(ModEntityTypes.CONCUSSION_CHARGE_MINECART_ENTITY_TYPE,
                 TntMinecartRenderer::new);
     }
 
@@ -92,12 +102,12 @@ public class EnderZoologyClient implements ClientModConstructor {
                         .map((MeshDefinition meshDefinition) -> LayerDefinition.create(meshDefinition, 64, 32)));
         context.registerLayerDefinition(ModModelLayers.INFESTED_ZOMBIE_BABY,
                 () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64)
-                        .apply(HumanoidModel.BABY_TRANSFORMER));
+                        .apply(BABY_TRANSFORMER));
         context.registerArmorDefinition(ModModelLayers.INFESTED_ZOMBIE_BABY_ARMOR,
                 () -> HumanoidModel.createArmorMeshSet(LayerDefinitions.INNER_ARMOR_DEFORMATION,
                                 LayerDefinitions.OUTER_ARMOR_DEFORMATION)
                         .map((MeshDefinition meshDefinition) -> LayerDefinition.create(meshDefinition, 64, 32)
-                                .apply(HumanoidModel.BABY_TRANSFORMER)));
+                                .apply(BABY_TRANSFORMER)));
         context.registerLayerDefinition(ModModelLayers.ENDERMINY, EndermanModel::createBodyLayer);
         context.registerLayerDefinition(ModModelLayers.FALLEN_MOUNT,
                 () -> LayerDefinition.create(AbstractEquineModel.createBodyMesh(CubeDeformation.NONE), 64, 64));

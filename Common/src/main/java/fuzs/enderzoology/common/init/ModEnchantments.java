@@ -1,7 +1,7 @@
 package fuzs.enderzoology.common.init;
 
 import fuzs.enderzoology.common.world.item.enchantment.effects.TeleportEntity;
-import fuzs.puzzleslib.common.api.init.v3.registry.ContentRegistrationHelper;
+import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -22,12 +22,13 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCon
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 
 public class ModEnchantments {
-    public static final ResourceKey<Enchantment> DECAY_ENCHANTMENT = ModRegistry.REGISTRIES.registerEnchantment("decay");
-    public static final ResourceKey<Enchantment> REPELLENT_ENCHANTMENT = ModRegistry.REGISTRIES.registerEnchantment(
+    public static final ResourceKey<Enchantment> DECAY_ENCHANTMENT = ModRegistry.REGISTRIES.key(Registries.ENCHANTMENT,
+            "decay");
+    public static final ResourceKey<Enchantment> REPELLENT_ENCHANTMENT = ModRegistry.REGISTRIES.key(Registries.ENCHANTMENT,
             "repellent");
-    public static final ResourceKey<Enchantment> SOULBOUND_ENCHANTMENT = ModRegistry.REGISTRIES.registerEnchantment(
+    public static final ResourceKey<Enchantment> SOULBOUND_ENCHANTMENT = ModRegistry.REGISTRIES.key(Registries.ENCHANTMENT,
             "soulbound");
-    public static final ResourceKey<Enchantment> WITHERING_ENCHANTMENT = ModRegistry.REGISTRIES.registerEnchantment(
+    public static final ResourceKey<Enchantment> WITHERING_ENCHANTMENT = ModRegistry.REGISTRIES.key(Registries.ENCHANTMENT,
             "withering");
 
     public static void boostrap(BootstrapContext<Enchantment> context) {

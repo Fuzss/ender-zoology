@@ -83,7 +83,7 @@ public class RangedBowEasyAttackGoal<T extends Monster & RangedAttackMob> extend
                     if (useCount >= 20) {
                         this.mob.stopUsingItem();
                         double distanceVelocity = Math.sqrt(distanceToTarget) / Math.sqrt(this.attackRadiusSqr);
-                        this.mob.performRangedAttack(attackTarget, Mth.clamp((float) distanceVelocity, 0.1F, 1.0F) * BowItem.getPowerForTime(useCount));
+                        this.mob.performRangedAttack(attackTarget, Math.clamp((float) distanceVelocity, 0.1F, 1.0F) * BowItem.getPowerForTime(useCount));
                         this.attackTime = Mth.floor(distanceVelocity * (this.maxAttackTime - this.attackIntervalMin / 2.0F) + this.attackIntervalMin / 2.0F);
                     }
                 }

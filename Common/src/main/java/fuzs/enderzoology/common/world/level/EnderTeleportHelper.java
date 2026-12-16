@@ -4,7 +4,6 @@ import fuzs.enderzoology.common.init.ModTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
@@ -28,7 +27,7 @@ public class EnderTeleportHelper {
         if (forceTeleport || !entity.is(ModTags.Entities.CONCUSSION_IMMUNE_ENTITY_TYPE_TAG)) {
             for (int i = 0; i < 16; ++i) {
                 double randomX = entity.getX() + (entity.getRandom().nextDouble() - 0.5) * teleportRange * 2;
-                double randomY = Mth.clamp(
+                double randomY = Math.clamp(
                         entity.getY() + (entity.getRandom().nextInt(teleportRange * 2) - teleportRange),
                         level.getMinY(),
                         level.getMinY() + level.getLogicalHeight() - 1);

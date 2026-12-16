@@ -1,10 +1,10 @@
 package fuzs.enderzoology.common.client.renderer.entity;
 
 import fuzs.enderzoology.common.EnderZoology;
+import fuzs.enderzoology.common.client.model.BabyModelTransform;
 import fuzs.enderzoology.common.client.model.geom.ModModelLayers;
 import fuzs.enderzoology.common.client.renderer.entity.state.FallenMountRenderState;
 import fuzs.enderzoology.common.world.entity.monster.FallenMount;
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.animal.equine.AbstractEquineModel;
 import net.minecraft.client.model.animal.equine.HorseModel;
 import net.minecraft.client.model.geom.PartPose;

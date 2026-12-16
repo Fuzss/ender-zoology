@@ -25,7 +25,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 public class WitherWitch extends Witch implements Companion<WitherCat> {
@@ -201,10 +200,5 @@ public class WitherWitch extends Witch implements Companion<WitherCat> {
         } else {
             return super.addEffect(effectInstance, entity);
         }
-    }
-
-    @Override
-    public boolean canBeAffected(@NonNull MobEffectInstance potion) {
-        return potion.getEffect() != MobEffects.WITHER && super.canBeAffected(potion);
     }
 }

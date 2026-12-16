@@ -1,7 +1,7 @@
 package fuzs.enderzoology.common.client.model.animal.owl;
 
+import fuzs.enderzoology.common.client.model.BabyModelTransform;
 import fuzs.enderzoology.common.client.renderer.entity.state.OwlRenderState;
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HeadedModel;
 import net.minecraft.client.model.geom.ModelPart;

@@ -7,10 +7,8 @@ import fuzs.enderzoology.common.handler.MobHuntingHandler;
 import fuzs.enderzoology.common.init.*;
 import fuzs.enderzoology.common.world.entity.EntityAttributeProviders;
 import fuzs.enderzoology.common.world.entity.SpawnPlacementRules;
-import fuzs.enderzoology.common.world.entity.item.PrimedCharge;
 import fuzs.enderzoology.common.world.entity.monster.DireWolf;
 import fuzs.enderzoology.common.world.level.EnderExplosionHelper;
-import fuzs.enderzoology.common.world.level.EnderExplosionType;
 import fuzs.puzzleslib.common.api.biome.v2.BiomeLoadingPhase;
 import fuzs.puzzleslib.common.api.biome.v2.BiomeTransformer;
 import fuzs.puzzleslib.common.api.biome.v2.SpawnerDataBuilder;
@@ -26,24 +24,13 @@ import fuzs.puzzleslib.common.api.event.v1.entity.living.LivingDropsCallback;
 import fuzs.puzzleslib.common.api.event.v1.entity.living.UseItemEvents;
 import fuzs.puzzleslib.common.api.event.v1.entity.player.PlayerCopyEvents;
 import fuzs.puzzleslib.common.api.event.v1.level.ExplosionEvents;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.SpawnPlacementTypes;
-import net.minecraft.world.entity.item.PrimedTnt;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.apache.commons.lang3.math.Fraction;
 import org.apache.logging.log4j.LogManager;
@@ -69,46 +56,6 @@ public class EnderZoology implements ModConstructor {
         PlayerCopyEvents.COPY.register(SoulboundItems::onCopy);
         LivingDropsCallback.EVENT.register(SoulboundItems::onLivingDrops);
         UseItemEvents.FINISH.register(DireWolf::onUseItemFinish);
-    }
-
-    @Override
-    public void onCommonSetup() {
-        registerDispenseBehaviors();
-    }
-
-    private static void registerDispenseBehaviors() {
-        DispenserBlock.registerProjectileBehavior(ModItems.OWL_EGG_ITEM.value());
-        registerChargeBehavior(ModBlocks.ENDER_CHARGE_BLOCK.value(), EnderExplosionType.ENDER);
-        registerChargeBehavior(ModBlocks.CONFUSING_CHARGE_BLOCK.value(), EnderExplosionType.CONFUSION);
-        registerChargeBehavior(ModBlocks.CONCUSSION_CHARGE_BLOCK.value(), EnderExplosionType.CONCUSSION);
-    }
-
-    private static void registerChargeBehavior(Block block, EnderExplosionType enderExplosionType) {
-        DispenserBlock.registerBehavior(block, new DefaultDispenseItemBehavior() {
-            @Override
-            protected ItemStack execute(BlockSource source, ItemStack dispensed) {
-                Level level = source.level();
-                BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-                PrimedTnt primedTnt = new PrimedCharge(level,
-                        pos.getX() + 0.5,
-                        pos.getY(),
-                        pos.getZ() + 0.5,
-                        null,
-                        enderExplosionType);
-                level.addFreshEntity(primedTnt);
-                level.playSound(null,
-                        primedTnt.getX(),
-                        primedTnt.getY(),
-                        primedTnt.getZ(),
-                        SoundEvents.TNT_PRIMED,
-                        SoundSource.BLOCKS,
-                        1.0F,
-                        1.0F);
-                level.gameEvent(null, GameEvent.ENTITY_PLACE, pos);
-                dispensed.shrink(1);
-                return dispensed;
-            }
-        });
     }
 
     @Override
@@ -183,10 +130,10 @@ public class EnderZoology implements ModConstructor {
     @Override
     public void onRegisterBiomeTransformations(BiomeTransformationsContext context) {
         context.registerBiomeTransformation(BiomeLoadingPhase.ADD,
-                (HolderGetter.Provider provider, Holder<Biome> biome) -> {
+                (RegistryAccess provider, Holder<Biome> biome) -> {
                     return biome.is(BiomeTags.IS_OVERWORLD) || biome.is(ModTags.Biomes.IS_OVERWORLD);
                 },
-                (HolderGetter.Provider _, Holder<Biome> _, BiomeTransformer.Context transformation) -> {
+                (RegistryAccess _, Holder<Biome> _, BiomeTransformer.Context transformation) -> {
                     MobSpawnsContext settings = transformation.mobSpawns();
                     if (CONFIG.get(CommonConfig.class).concussionCreeper) {
                         SpawnerDataBuilder.create(settings, EntityTypes.CREEPER)

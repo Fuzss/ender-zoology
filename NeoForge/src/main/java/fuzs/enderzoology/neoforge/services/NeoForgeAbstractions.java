@@ -6,13 +6,12 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.neoforged.neoforge.event.EventHooks;
-import org.apache.commons.lang3.function.Consumers;
 
 public class NeoForgeAbstractions implements CommonAbstractions {
 
     @Override
     public boolean canLivingConvert(LivingEntity entity, EntityType<? extends LivingEntity> outcome) {
-        return EventHooks.canLivingConvert(entity, outcome, Consumers.nop());
+        return EventHooks.canLivingConvert(entity, outcome, timer -> {});
     }
 
     @Override

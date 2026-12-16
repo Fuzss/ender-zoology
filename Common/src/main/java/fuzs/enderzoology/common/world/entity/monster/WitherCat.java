@@ -2,6 +2,7 @@ package fuzs.enderzoology.common.world.entity.monster;
 
 import fuzs.enderzoology.common.EnderZoology;
 import fuzs.enderzoology.common.world.entity.ai.goal.FollowMobOwnerGoal;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -187,11 +188,6 @@ public class WitherCat extends Monster implements Companion<Witch> {
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance mobEffect) {
-        return mobEffect.getEffect() != MobEffects.WITHER && super.canBeAffected(mobEffect);
-    }
-
-    @Override
     public void aiStep() {
         this.scaleO = this.getScale();
         super.aiStep();
@@ -203,16 +199,18 @@ public class WitherCat extends Monster implements Companion<Witch> {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return this.isAngry() ? this.getSoundSet().hissSound().value() : this.getSoundSet().strayAmbientSound().value();
+        return this.isAngry()
+                ? this.getSoundSet().hissSound().map(Holder::value).orElse(null)
+                : this.getSoundSet().strayAmbientSound().map(Holder::value).orElse(null);
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return this.getSoundSet().hurtSound().value();
+        return this.getSoundSet().hurtSound().map(Holder::value).orElse(null);
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return this.getSoundSet().deathSound().value();
+        return this.getSoundSet().deathSound().map(Holder::value).orElse(null);
     }
 }
