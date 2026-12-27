@@ -19,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -31,9 +32,10 @@ public record SoulboundItems(List<ItemStack> items) {
     public static final StreamCodec<RegistryFriendlyByteBuf, SoulboundItems> STREAM_CODEC = ItemStack.STREAM_CODEC.<List<ItemStack>>apply(
             ByteBufCodecs.collection(NonNullList::createWithCapacity)).map(SoulboundItems::new, SoulboundItems::items);
 
-    public static EventResult onLivingDrops(LivingEntity entity, DamageSource damageSource, Collection<ItemEntity> drops, boolean recentlyHit) {
+    public static EventResult onLivingDrops(LivingEntity entity, DamageSource damageSource, @Nullable Collection<ItemEntity> drops, boolean recentlyHit) {
         if (entity instanceof ServerPlayer serverPlayer) {
-            ModRegistry.SOULBOUND_ITEMS_ATTACHMENT_TYPE.set(serverPlayer, saveOnDeath(serverPlayer, drops));
+            ModRegistry.SOULBOUND_ITEMS_ATTACHMENT_TYPE.set(serverPlayer,
+                    drops != null ? saveOnDeath(serverPlayer, drops) : EMPTY);
         }
 
         return EventResult.PASS;
